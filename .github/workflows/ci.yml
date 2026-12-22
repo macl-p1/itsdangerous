@@ -9,4 +9,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e . freezegun pytest
-      - run: python -m pytest -q
+      - run: python -m pytest -q test_itsdangerous
+        working-directory: tests

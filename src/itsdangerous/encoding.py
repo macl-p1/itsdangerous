@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import base64
-import os
 import string
 import struct
 import typing as t

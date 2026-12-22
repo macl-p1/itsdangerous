@@ -8,5 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e . freezegun pytest
+      - run: pip install -e . freezegun pytest ruff
+      - run: ruff check --no-fix src
       - run: python -m pytest -q

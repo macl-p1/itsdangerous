@@ -50,5 +50,5 @@ def int_to_bytes(num: int) -> bytes:
     return _int_to_bytes(num).lstrip(b"\x00")
 
 
-def bytes_to_int(bytestr: bytes) -> str:
+def bytes_to_int(bytestr: bytes) -> int:
     return _bytes_to_int(bytestr.rjust(8, b"\x00"))[0]

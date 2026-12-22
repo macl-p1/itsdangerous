@@ -9,7 +9,7 @@ from datetime import timezone
 from .encoding import base64_decode
 from .encoding import base64_encode
 from .encoding import bytes_to_int
-from .encoding import int_to_bytes
+from .encoding import int_to_bytes_be
 from .encoding import want_bytes
 from .exc import BadSignature
 from .exc import BadTimeSignature
@@ -45,7 +45,7 @@ class TimestampSigner(Signer):
     def sign(self, value: str | bytes) -> bytes:
         """Signs the given string and also attaches time information."""
         value = want_bytes(value)
-        timestamp = base64_encode(int_to_bytes(self.get_timestamp()))
+        timestamp = base64_encode(int_to_bytes_be(self.get_timestamp()))
         sep = want_bytes(self.sep)
         value = value + sep + timestamp
         return value + sep + self.get_signature(value)

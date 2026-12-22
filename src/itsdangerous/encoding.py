@@ -46,7 +46,7 @@ _int_to_bytes = _int64_struct.pack
 _bytes_to_int = t.cast("t.Callable[[bytes], tuple[int]]", _int64_struct.unpack)
 
 
-def int_to_bytes(num: int) -> bytes:
+def int_to_bytes_be(num: int) -> bytes:
     return _int_to_bytes(num).lstrip(b"\x00")
 
 

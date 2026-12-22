@@ -40,7 +40,10 @@ class TimestampSigner(Signer):
             The timestamp is returned as a timezone-aware ``datetime``
             in UTC rather than a naive ``datetime`` assumed to be UTC.
         """
-        return datetime.fromtimestamp(ts, tz=timezone.utc)
+        try:
+            return datetime.fromtimestamp(ts, tz=timezone.utc)
+        except ValueError as e:
+            raise BadTimeSignature("Malformed timestamp") from e
 
     def sign(self, value: str | bytes) -> bytes:
         """Signs the given string and also attaches time information."""

@@ -139,21 +139,39 @@ class TimestampSigner(Signer):
             age = self.get_timestamp() - ts_int
 
             if age > max_age:
+                try:
+                    date_signed = self.timestamp_to_datetime(ts_int)
+                except (ValueError, OSError, OverflowError) as exc:
+                    raise BadTimeSignature(
+                        "Malformed timestamp", payload=value
+                    ) from exc
                 raise SignatureExpired(
                     f"Signature age {age} > {max_age} seconds",
                     payload=value,
-                    date_signed=self.timestamp_to_datetime(ts_int),
+                    date_signed=date_signed,
                 )
 
             if age < 0:
+                try:
+                    date_signed = self.timestamp_to_datetime(ts_int)
+                except (ValueError, OSError, OverflowError) as exc:
+                    raise BadTimeSignature(
+                        "Malformed timestamp", payload=value
+                    ) from exc
                 raise SignatureExpired(
                     f"Signature age {age} < 0 seconds",
                     payload=value,
-                    date_signed=self.timestamp_to_datetime(ts_int),
+                    date_signed=date_signed,
                 )
 
         if return_timestamp:
-            return value, self.timestamp_to_datetime(ts_int)
+            try:
+                timestamp = self.timestamp_to_datetime(ts_int)
+            except (ValueError, OSError, OverflowError) as exc:
+                raise BadTimeSignature(
+                    "Malformed timestamp", payload=value
+                ) from exc
+            return value, timestamp
 
         return value
 
